@@ -1,7 +1,7 @@
 name: unifi_manager # 插件唯一识别名
-display_name: UniFi 设备管理 # 用于展示的名字
-desc: 查询 UniFi 网络设备在线状态，支持 AI 对话自动调用。 # 插件简短描述
-version: v1.0.0 # 插件版本号
+display_name: UniFi 网络管理 # 用于展示的名字
+desc: 查询 UniFi 网络状态、设备状态、客户端列表，支持 AI 对话自动调用。 # 插件简短描述
+version: v1.1.0 # 插件版本号
 author: YourName # 作者
 repo: # 插件的仓库地址
 pip_dependencies: # 依赖
