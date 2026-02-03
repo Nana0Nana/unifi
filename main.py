@@ -26,14 +26,8 @@ class UnifiPlugin(Star):
     @filter.command("unifi")
     async def unifi_status(self, event: AstrMessageEvent):
         """手动查询 UniFi 设备在线状态"""
-        from .unifi_tool import (
-            _get_api_key,
-            _get_console_id,
-            _get_site_id,
-            _fetch_hosts,
-            _fetch_devices,
-            _summarize_devices,
-        )
+        from .unifi_tool import _get_api_key, _fetch_devices, _summarize_devices
+
         try:
             import httpx
         except ImportError:
@@ -45,25 +39,8 @@ class UnifiPlugin(Star):
             yield event.plain_result("未配置 UNIFI_API_KEY 环境变量。")
             return
 
-        console_id = _get_console_id()
-        site_id = _get_site_id()
-
-        if not console_id:
-            hosts = _fetch_hosts(api_key)
-            if not hosts:
-                yield event.plain_result("无法获取 Console 列表，请设置 UNIFI_CONSOLE_ID。")
-                return
-            first = hosts[0]
-            console_id = first.get("id") or first.get("host_id") or first.get("console_id")
-            if not console_id:
-                yield event.plain_result("无法解析 Console ID，请手动设置 UNIFI_CONSOLE_ID。")
-                return
-
-        if not site_id:
-            site_id = "default"
-
         try:
-            payload = _fetch_devices(api_key, console_id, site_id)
+            payload = _fetch_devices(api_key)
         except httpx.HTTPStatusError as e:
             yield event.plain_result(f"API 请求失败: HTTP {e.response.status_code}")
             return
